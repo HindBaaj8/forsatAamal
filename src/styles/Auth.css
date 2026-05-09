@@ -132,8 +132,8 @@
 .role-card__sub   { font-size: 11px; font-weight: 500; color: var(--text3); }
 
 /* FORM GROUP */
-.form-group { 
-  margin-bottom: 16px; 
+.form-group {
+  margin-bottom: 16px;
   width: 100%;
 }
 .form-label {
@@ -146,7 +146,7 @@
 }
 .form-label .req { color: var(--error); }
 
-/* INPUT WRAPPER - FIXED */
+/* ─── INPUT WRAPPER ─── */
 .field-wrap {
   position: relative;
   width: 100%;
@@ -154,10 +154,17 @@
   align-items: center;
 }
 
-/* Icone à GAUCHE */
+/*
+  RTL fix:
+  - field-icon  → يجي على اليمين  (right: 12px)
+  - field-eye   → يجي على اليسار  (left: 12px)
+  - padding input: right كبير (مكان الأيقونة) + left كبير إذا كان فيه eye
+*/
+
 .field-icon {
   position: absolute;
-  left: 12px;
+  left: 12px;           /* ← اليسار دايما — بعيد على الكتابة RTL */
+  right: auto;
   top: 50%;
   transform: translateY(-50%);
   color: var(--gray500);
@@ -168,10 +175,10 @@
   justify-content: center;
 }
 
-/* Icone œil à DROITE */
 .field-eye {
   position: absolute;
-  right: 12px;
+  left: 12px;           /* ← نفس الجهة */
+  right: auto;
   top: 50%;
   transform: translateY(-50%);
   color: var(--gray500);
@@ -187,10 +194,15 @@
 }
 .field-eye:hover { color: var(--text1); }
 
-/* Input styling */
+/*
+  Input RTL:
+  - الكتابة والـ placeholder كيجيو من اليمين
+  - الأيقونة على اليسار → padding-left كبير باش ما تغطيش الكتابة
+  - padding-right عادي
+*/
 .form-input {
   width: 100%;
-  padding: 12px 42px 12px 42px;
+  padding: 12px 16px 12px 42px;   /* left=42 (أيقونة) | right=16 عادي */
   border: 1.5px solid var(--gray200);
   border-radius: 12px;
   font-size: 14px;
@@ -202,46 +214,52 @@
   text-align: right;
   direction: rtl;
 }
+
+/* إذا كان عنده eye → نفس الـ padding-left */
+.form-input.has-eye {
+  padding-left: 42px;
+}
+
 .form-input:focus {
   border-color: var(--n500);
   box-shadow: 0 0 0 3px rgba(46,91,168,.1);
 }
-.form-input::placeholder { 
+.form-input::placeholder {
   color: var(--gray400);
   text-align: right;
 }
-.form-input.err { 
-  border-color: var(--error); 
+.form-input.err {
+  border-color: var(--error);
 }
-.form-input.err:focus { 
-  box-shadow: 0 0 0 3px rgba(220,38,38,.1); 
+.form-input.err:focus {
+  box-shadow: 0 0 0 3px rgba(220,38,38,.1);
 }
-.form-input.ok { 
-  border-color: var(--success); 
+.form-input.ok {
+  border-color: var(--success);
 }
 
-.form-err { 
-  font-size: 11px; 
-  font-weight: 600; 
-  color: var(--error); 
-  margin-top: 4px; 
-  display: block; 
+.form-err {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--error);
+  margin-top: 4px;
+  display: block;
   text-align: right;
 }
-.form-hint { 
-  font-size: 11px; 
-  font-weight: 600; 
-  color: var(--success); 
-  margin-top: 4px; 
-  display: block; 
+.form-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--success);
+  margin-top: 4px;
+  display: block;
   text-align: right;
 }
 
 /* 2-col row */
-.form-row { 
-  display: grid; 
-  grid-template-columns: 1fr 1fr; 
-  gap: 12px; 
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 /* OTP */
@@ -266,13 +284,13 @@
   transition: all 0.2s;
   font-family: 'Cairo', sans-serif;
 }
-.otp-input:focus { 
-  border-color: var(--n500); 
-  box-shadow: 0 0 0 3px rgba(46,91,168,.1); 
+.otp-input:focus {
+  border-color: var(--n500);
+  box-shadow: 0 0 0 3px rgba(46,91,168,.1);
 }
-.otp-input.filled { 
-  border-color: var(--n400); 
-  background: var(--n50); 
+.otp-input.filled {
+  border-color: var(--n400);
+  background: var(--n50);
 }
 
 /* email chip */
@@ -289,9 +307,9 @@
   color: var(--text2);
   margin-bottom: 20px;
 }
-.email-chip__icon { 
-  font-size: 14px; 
-  color: var(--n500); 
+.email-chip__icon {
+  font-size: 14px;
+  color: var(--n500);
 }
 
 /* meta row */
@@ -312,11 +330,11 @@
   color: var(--text3);
   cursor: pointer;
 }
-.form-check input { 
-  width: 15px; 
-  height: 15px; 
-  accent-color: var(--n700); 
-  cursor: pointer; 
+.form-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--n700);
+  cursor: pointer;
 }
 .form-link {
   font-size: 12px;
@@ -328,9 +346,9 @@
   padding: 0;
   transition: color .15s;
 }
-.form-link:hover { 
-  color: var(--n700); 
-  text-decoration: underline; 
+.form-link:hover {
+  color: var(--n700);
+  text-decoration: underline;
 }
 
 /* terms */
@@ -344,17 +362,17 @@
   margin-bottom: 20px;
   line-height: 1.5;
 }
-.form-terms input { 
-  width: 16px; 
-  height: 16px; 
-  margin-top: 2px; 
-  flex-shrink: 0; 
-  accent-color: var(--n700); 
-  cursor: pointer; 
+.form-terms input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--n700);
+  cursor: pointer;
 }
-.form-terms a { 
-  color: var(--n600); 
-  font-weight: 700; 
+.form-terms a {
+  color: var(--n600);
+  font-weight: 700;
   text-decoration: none;
 }
 .form-terms a:hover {
@@ -379,24 +397,24 @@
   justify-content: center;
   gap: 8px;
 }
-.btn-submit:hover { 
-  background: var(--n800); 
-  transform: translateY(-1px); 
-  box-shadow: 0 7px 22px rgba(30,58,110,.35); 
+.btn-submit:hover {
+  background: var(--n800);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 22px rgba(30,58,110,.35);
 }
-.btn-submit:disabled { 
-  opacity: .5; 
-  cursor: not-allowed; 
-  transform: none; 
+.btn-submit:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
 }
-.btn-submit--gold { 
-  background: var(--g500); 
-  color: var(--n900); 
-  box-shadow: 0 4px 14px rgba(212,160,23,.3); 
+.btn-submit--gold {
+  background: var(--g500);
+  color: var(--n900);
+  box-shadow: 0 4px 14px rgba(212,160,23,.3);
 }
-.btn-submit--gold:hover { 
-  background: var(--g400); 
-  box-shadow: 0 7px 22px rgba(212,160,23,.4); 
+.btn-submit--gold:hover {
+  background: var(--g400);
+  box-shadow: 0 7px 22px rgba(212,160,23,.4);
 }
 
 /* spinner */
@@ -444,10 +462,10 @@
   justify-content: center;
   gap: 10px;
 }
-.btn-google:hover { 
-  border-color: var(--n300); 
-  background: var(--n50); 
-  color: var(--n700); 
+.btn-google:hover {
+  border-color: var(--n300);
+  background: var(--n50);
+  color: var(--n700);
 }
 
 /* resend */
@@ -458,15 +476,15 @@
   color: var(--text3);
   margin-top: 16px;
 }
-.resend-row strong { 
-  color: var(--text1); 
-  font-weight: 700; 
+.resend-row strong {
+  color: var(--text1);
+  font-weight: 700;
 }
 
 /* success */
-.auth-success { 
-  text-align: center; 
-  padding: 30px 0; 
+.auth-success {
+  text-align: center;
+  padding: 30px 0;
 }
 .auth-success__icon {
   width: 80px;
@@ -479,18 +497,18 @@
   font-size: 40px;
   margin: 0 auto 24px;
 }
-.auth-success__title { 
-  font-size: 24px; 
-  font-weight: 900; 
-  color: var(--text1); 
-  margin-bottom: 10px; 
+.auth-success__title {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--text1);
+  margin-bottom: 10px;
 }
-.auth-success__desc { 
-  font-size: 13px; 
-  color: var(--text3); 
-  font-weight: 500; 
-  line-height: 1.6; 
-  margin-bottom: 28px; 
+.auth-success__desc {
+  font-size: 13px;
+  color: var(--text3);
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 28px;
 }
 
 /* footer link */

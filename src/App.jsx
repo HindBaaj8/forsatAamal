@@ -23,6 +23,8 @@ import ClientRequests from './pages/client/ClientRequests';
 import ClientMessages from './pages/client/ClientMessages';
 import ClientFavorites from './pages/client/ClientFavorites';
 import ClientSettings from './pages/client/ClientSettings';
+import ChangePassword from './pages/client/ChangePassword';
+import PaymentMethods from './pages/client/PaymentMethods';
 
 // ==================== PAGES WORKER ====================
 import WorkerDashboard from './pages/worker/WorkerDashboard';
@@ -138,6 +140,16 @@ export default function App() {
           <Route path="/client/settings" element={
             <Protected allowedRoles={['client']}>
               <ClientSettings />
+            </Protected>
+          } />
+          <Route path="/client/change-password" element={
+            <Protected allowedRoles={['client']}>
+              <ChangePassword />
+            </Protected>
+          } />
+          <Route path="/client/payment-methods" element={
+            <Protected allowedRoles={['client']}>
+              <PaymentMethods />
             </Protected>
           } />
 

@@ -297,8 +297,8 @@ function LoginForm({ onSwitch }) {
           <label className="form-label">
             كلمة المرور <span className="req">*</span>
           </label>
+          {/* ← حذفنا Lock icon — Eye وحده يكفي */}
           <div className="field-wrap">
-            <Lock size={16} className="field-icon" />
             <input 
               className={`form-input has-eye${errors.pass?' err':''}`}
               type={showPw?'text':'password'} 
@@ -317,7 +317,7 @@ function LoginForm({ onSwitch }) {
           <label className="form-check">
             <input type="checkbox" /> تذكّرني
           </label>
-          <button type="button" className="form-link" onClick={() => {}}>
+          <button type="button" className="form-link" onClick={() => navigate('/auth?mode=forgot')}>
             نسيت كلمة المرور؟
           </button>
         </div>
@@ -518,8 +518,8 @@ function RegisterForm({ onSwitch }) {
 
         <div className="form-group">
           <label className="form-label">كلمة المرور <span className="req">*</span></label>
+          {/* ← حذفنا Lock icon — Eye وحده يكفي */}
           <div className="field-wrap">
-            <Lock size={16} className="field-icon" />
             <input className={`form-input has-eye${errors.password?' err':''}`}
               type={showPw?'text':'password'} placeholder="٨ أحرف على الأقل" {...f('password')} />
             <button type="button" className="field-eye" onClick={() => setShowPw(s=>!s)}>
@@ -650,8 +650,8 @@ function ForgotForm() {
       }}>
         <div className="form-group">
           <label className="form-label">كلمة المرور الجديدة</label>
+          {/* ← حذفنا Lock icon */}
           <div className="field-wrap">
-            <Lock size={16} className="field-icon" />
             <input 
               className={`form-input has-eye${errors.pass?' err':''}`}
               type={showPw?'text':'password'} 
@@ -667,8 +667,8 @@ function ForgotForm() {
         </div>
         <div className="form-group">
           <label className="form-label">تأكيد كلمة المرور</label>
+          {/* ← حذفنا Lock icon — ما عندهاش eye، padding عادي */}
           <div className="field-wrap">
-            <Lock size={16} className="field-icon" />
             <input 
               className={`form-input${errors.confirm?' err':''}`}
               type={showPw?'text':'password'} 
