@@ -1,7 +1,6 @@
-// components/layout/Sidebar.jsx
+// components/layout/Sidebar.jsx - بدون إشعارات في القائمة
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect } from 'react';
 import { logout } from '../../features/auth/authSlice';
 
 export default function Sidebar() {
@@ -12,26 +11,15 @@ export default function Sidebar() {
   const { conversations } = useSelector((state) => state.messages);
   const { requests } = useSelector((state) => state.requests);
 
-  // State for unread notifications count
-  const [unreadNotifications, setUnreadNotifications] = useState(0);
-
   const unreadMessages = conversations?.reduce((sum, c) => sum + (c.unread_count || 0), 0) || 0;
   const pendingRequests = requests?.filter(r => r.status === 'pending').length || 0;
 
-  // Load unread notifications count (mock for now)
-  useEffect(() => {
-    // TODO: Replace with API call to get unread notifications count
-    // For now, using mock data
-    const mockUnreadCount = 3;
-    setUnreadNotifications(mockUnreadCount);
-  }, []);
-
+  // القائمة بدون "الإشعارات"
   const NAV = [
     { icon: '🏠', label: 'الرئيسية', to: '/client' },
     { icon: '🔍', label: 'البحث عن خدمة', to: '/client/search' },
     { icon: '📋', label: 'طلباتي', to: '/client/requests', badge: pendingRequests },
     { icon: '💬', label: 'الرسائل', to: '/client/messages', badge: unreadMessages, badgeRed: true },
-    { icon: '🔔', label: 'الإشعارات', to: '/notifications', badge: unreadNotifications, badgeRed: true }, // ← ZID HADI
     { icon: '❤️', label: 'المفضلة', to: '/client/favorites' },
     { icon: '⚙️', label: 'الإعدادات', to: '/client/settings' },
   ];

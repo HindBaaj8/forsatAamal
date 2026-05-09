@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useNotifications } from '../../hooks/useNotifications';
 
-// Helper function to get time ago
 const getTimeAgo = (date) => {
   const seconds = Math.floor((new Date() - new Date(date)) / 1000);
   if (seconds < 60) return 'الآن';
@@ -16,7 +15,6 @@ const getTimeAgo = (date) => {
   return `منذ ${Math.floor(days / 7)} أسبوع`;
 };
 
-// Helper function to get notification icon
 const getNotificationIcon = (type) => {
   const icons = {
     new_request: '📋',
@@ -30,13 +28,52 @@ const getNotificationIcon = (type) => {
   return icons[type] || '🔔';
 };
 
+const MOCK_NOTIFICATIONS = [
+  {
+    id: 1,
+    type: 'new_request',
+    title: 'طلب جديد',
+    message: 'طلب جديد: تركيب مكيف هواء من أحمد العلوي',
+    read: false,
+    created_at: new Date().toISOString(),
+    link: '/client/requests',
+  },
+  {
+    id: 2,
+    type: 'new_message',
+    title: 'رسالة جديدة',
+    message: 'رسالة جديدة من محمد أمين',
+    read: false,
+    created_at: new Date(Date.now() - 30 * 60000).toISOString(),
+    link: '/client/messages',
+  },
+  {
+    id: 3,
+    type: 'request_accepted',
+    title: 'تم قبول الطلب',
+    message: 'تم قبول طلبك رقم #1053 من قبل العامل كريم السوسي',
+    read: true,
+    created_at: new Date(Date.now() - 2 * 3600000).toISOString(),
+    link: '/client/requests',
+  },
+  {
+    id: 4,
+    type: 'payment_received',
+    title: 'دفعة مستلمة',
+    message: 'تم استلام 350 درهم من يوسف البلال',
+    read: true,
+    created_at: new Date(Date.now() - 24 * 3600000).toISOString(),
+    link: '/client/requests',
+  },
+];
+
 export default function NotificationDropdown() {
+  const [notifications, setNotifications] = useState(MOCK_NOTIFICATIONS);
   const [isOpen, setIsOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(2);
   const dropdownRef = useRef(null);
   const navigate = useNavigate();
-  const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -46,6 +83,18 @@ export default function NotificationDropdown() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  const markAsRead = (id) => {
+    setNotifications(prev =>
+      prev.map(n => n.id === id ? { ...n, read: true } : n)
+    );
+    setUnreadCount(prev => Math.max(0, prev - 1));
+  };
+
+  const markAllAsRead = () => {
+    setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+    setUnreadCount(0);
+  };
 
   const handleNotificationClick = (notif) => {
     markAsRead(notif.id);
@@ -69,13 +118,11 @@ export default function NotificationDropdown() {
 
       {isOpen && (
         <>
-          {/* Overlay pour fermer en cliquant à côté */}
           <div className="notification-overlay" onClick={() => setIsOpen(false)} />
-          
           <div className="notification-panel">
             <div className="notification-header">
               <div className="notification-title">الإشعارات</div>
-              {notifications.length > 0 && (
+              {unreadCount > 0 && (
                 <button className="notification-mark-all" onClick={markAllAsRead}>
                   تحديد الكل كمقروء
                 </button>
@@ -106,13 +153,11 @@ export default function NotificationDropdown() {
               )}
             </div>
 
-            {notifications.length > 0 && (
-              <div className="notification-footer">
-                <Link to="/notifications" className="notification-view-all" onClick={() => setIsOpen(false)}>
-                  عرض جميع الإشعارات →
-                </Link>
-              </div>
-            )}
+            <div className="notification-footer">
+              <Link to="/notifications" className="notification-view-all" onClick={() => setIsOpen(false)}>
+                عرض جميع الإشعارات →
+              </Link>
+            </div>
           </div>
         </>
       )}
@@ -159,7 +204,6 @@ export default function NotificationDropdown() {
           box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
-        /* Overlay */
         .notification-overlay {
           position: fixed;
           top: 0;
@@ -176,7 +220,6 @@ export default function NotificationDropdown() {
           to { opacity: 1; }
         }
 
-        /* Dropdown Panel */
         .notification-panel {
           position: fixed;
           top: 70px;
@@ -227,12 +270,10 @@ export default function NotificationDropdown() {
           font-weight: 600;
           padding: 4px 8px;
           border-radius: 8px;
-          transition: all 0.15s;
         }
 
         .notification-mark-all:hover {
           background: var(--n50);
-          color: var(--n800);
         }
 
         .notification-list {
@@ -257,7 +298,7 @@ export default function NotificationDropdown() {
           display: flex;
           align-items: flex-start;
           gap: 14px;
-          padding: 16px 20px;
+          padding: 14px 20px;
           border-bottom: 1px solid var(--gray100);
           cursor: pointer;
           transition: background 0.15s;
@@ -283,7 +324,7 @@ export default function NotificationDropdown() {
         }
 
         .notification-icon {
-          font-size: 24px;
+          font-size: 22px;
           flex-shrink: 0;
         }
 
@@ -296,7 +337,7 @@ export default function NotificationDropdown() {
           font-size: 13px;
           font-weight: 600;
           color: var(--text1);
-          margin-bottom: 6px;
+          margin-bottom: 4px;
           line-height: 1.5;
         }
 
@@ -316,22 +357,22 @@ export default function NotificationDropdown() {
 
         .notification-empty {
           text-align: center;
-          padding: 60px 20px;
+          padding: 48px 20px;
         }
 
         .notification-empty-icon {
-          font-size: 56px;
-          margin-bottom: 16px;
+          font-size: 48px;
+          margin-bottom: 12px;
           opacity: 0.5;
         }
 
         .notification-empty-text {
-          font-size: 14px;
+          font-size: 13px;
           color: var(--text3);
         }
 
         .notification-footer {
-          padding: 14px 20px;
+          padding: 12px 20px;
           border-top: 1px solid var(--gray200);
           text-align: center;
           background: var(--bg);
@@ -352,7 +393,6 @@ export default function NotificationDropdown() {
           text-decoration: underline;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
           .notification-panel {
             top: 60px;
